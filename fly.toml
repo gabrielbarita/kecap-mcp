@@ -1,0 +1,30 @@
+# fly.toml app configuration file generated for kecap on 2026-12-10T11:39:48-08:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'kecap'
+primary_region = 'sjc'
+
+[build]
+[env]
+  BASE_URL = 'https://kecap.fly.dev'
+  PORT = '8080'
+  # Sign-in state (Claude's client registration) lives on the volume, so it survives deploys
+  FASTMCP_HOME = '/data/fastmcp'
+
+[mounts]
+  source = 'kecap_data'
+  destination = '/data'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1

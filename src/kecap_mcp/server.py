@@ -38,6 +38,8 @@ if os.environ.get("KECAP_AUTH") == "google":
         client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
         base_url=os.environ.get("BASE_URL", "http://localhost:8000"),
         required_scopes=["openid", "https://www.googleapis.com/auth/userinfo.email"],
+        # Own key, so rotating the Google secret doesn't sign everyone out
+        jwt_signing_key=os.environ["JWT_SIGNING_KEY"],
     )
 
 mcp = FastMCP(
